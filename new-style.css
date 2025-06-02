@@ -1,0 +1,540 @@
+/* 主题色与布局变量定义 */
+:root {
+    --primary-color: #ffffff;
+    --accent-color: #8a2be2;
+    --accent-light: #b57edc;
+    --card-bg: rgba(30, 30, 40, 0.7);
+    --bg-color: #0a0a12;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+    
+    --image-width: 100%; /* 固定图片宽度 */
+    --image-gap: 0.5rem; /* 图片间隙 */
+    --column-count: 4; /* 初始列数 */
+    --column-gap: 1rem; /* 列间隙 */
+    --image-opacity: 0.15; /* 图片透明度/背景亮度 */
+    --bg-rotate-degree: -15deg; /*背景旋转角度*/
+    --bg-blur-value: 2px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--primary-color);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(var(--column-count), 1fr);
+    gap: var(--column-gap);
+    transform: rotate(var(--bg-rotate-degree)) scale(1.5);
+    pointer-events: none;
+    z-index: 0;
+    transition: grid-template-columns 0.5s ease;
+    filter: blur(var(--bg-blur-value)) brightness(0.5);
+    /* opacity: 0.9; */
+}
+
+
+
+.waterfall-column {
+    position: relative;
+    overflow: hidden;
+}
+
+.column-wrapper {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+}
+
+.waterfall-column img {
+    width: var(--image-width);
+    height: auto;
+    border-radius: 0.5rem;
+    opacity: var(--image-opacity);
+    transition: opacity 0.3s ease;
+    margin: 0 auto;
+    margin-bottom: var(--image-gap);
+    display: block;
+    filter: grayscale(30%);
+}
+
+.container {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1.25rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+ header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(138, 43, 226, 0.3);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.logo i {
+    color: var(--accent-color);
+    font-size: 2.2rem;
+}
+
+
+.greeting {
+    text-align: center;
+    max-width: 800px;
+    margin: 2rem 0 3rem;
+    padding: 0 1rem;
+}
+
+.greeting h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    background: linear-gradient(to right, #ffffff, var(--accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(138, 43, 226, 0.2);
+}
+
+.greeting .subtitle {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.highlight {
+    color: var(--accent-light);
+    font-weight: 600;
+}
+
+.wave-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    animation: wave 2s infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+
+/*------------------------------------------------------*/
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 1rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(138, 43, 226, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(138, 43, 226, 0.5);
+    box-shadow: 0 15px 40px rgba(138, 43, 226, 0.2);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(to right, var(--accent-color), #4b0082);
+}
+
+.card-main {
+    flex-grow: 1;
+}
+
+.card-icon {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    margin-bottom: 1.5rem;
+}
+
+.card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    color: var(--accent-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.arrow {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* 神秘装饰元素 */
+.mystic-orb {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.15), transparent 70%);
+    filter: blur(60px);
+    z-index: 1;
+}
+
+.orb-1 {
+    top: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+}
+
+.orb-2 {
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+}
+
+
+/*------------------------------------------------------*/
+
+ .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(28, 28, 28, 0.85);
+            padding: 20px;
+            border-radius: 16px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 300px;
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .control-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #8c36c9;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .toggle-btn:hover {
+            background: rgba(147, 76, 175, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .control-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 1;
+            max-height: 500px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding-bottom: 8px; /* 新增：防止底部裁剪 */
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: #ddd;
+        }
+        
+        .control-label span:first-child {
+            font-weight: 500;
+        }
+        
+        .control-label span:last-child {
+            color: #b759dc;
+            font-weight: 500;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 6px;    /* 增加滑动条的高度 */
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #7f2fb7;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(162, 100, 216, 0.5);
+        }
+        
+        /* 最小化状态 - 优化按钮部分 */
+        .controls.minimized {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(122, 76, 175, 0.3); /* 添加主题色背景 */
+            border: 1px solid rgba(194, 93, 225, 0.5); /* 主题色边框 */
+        }
+        
+        .controls.minimized .control-content {
+            opacity: 0;
+            max-height: 0;
+            margin-top: -10px;
+        }
+        
+        .controls.minimized .control-header {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            border: none;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .controls.minimized .control-title {
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* 按钮美化核心部分 */
+        .controls.minimized .toggle-btn {
+            transform: rotate(0deg);
+            width: 100%; /* 占满整个容器 */
+            height: 100%; /* 占满整个容器 */
+            font-size: 1.8rem; /* 增大图标 */
+            background: transparent; /* 透明背景 */
+            border-radius: 50%; /* 圆形 */
+            position: absolute; /* 绝对定位 */
+            top: 0;
+            left: 0;
+        }
+        
+        /* 使用伪元素创建加号图标 */
+        .controls.minimized .toggle-btn::before,
+        .controls.minimized .toggle-btn::after {
+            content: '';
+            position: absolute;
+            background: white;
+            transition: all 0.3s ease;
+        }
+        
+        /* 水平线 */
+        .controls.minimized .toggle-btn::before {
+            width: 24px;
+            height: 4px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+        }
+        
+        /* 垂直线 */
+        .controls.minimized .toggle-btn::after {
+            width: 4px;
+            height: 24px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+        }
+        
+        /* 展开状态下显示减号 */
+        .controls:not(.minimized) .toggle-btn::before {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 4px;
+            background: white;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+        }
+        
+        .controls:not(.minimized) .toggle-btn::after {
+            display: none;
+        }
+        
+        /* 按钮悬停效果 */
+        .controls.minimized .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .controls.minimized .toggle-btn:hover::before,
+        .controls.minimized .toggle-btn:hover::after {
+            background: #4CAF50;
+        }
+
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .background {
+        gap: 1rem;
+        transform: rotate(-15deg) scale(1.8);
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding-bottom: 2rem;
+    }
+    
+    
+    .greeting {
+        margin: 2rem 0 3rem;
+    }
+    
+    .card {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        padding: 1.8rem;
+    }
+}
+
+/* 动画效果 */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.card {
+    animation: float 6s ease-in-out infinite;
+}
+
+.card:nth-child(2) {
+    animation-delay: 1.5s;
+}
+
