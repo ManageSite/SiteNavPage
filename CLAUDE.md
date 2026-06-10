@@ -36,13 +36,13 @@ The site auto-deploys to Vercel from the `main` branch on GitHub (`origin` remot
 
 ### File Relationships
 
-The `index.html` loads `new-style.css` and **`new-scriptjm.js`** (the obfuscated production script). However, **editable source changes should be made to `new-script.js`** (the readable, unobfuscated version). `new-scriptjm.js` appears to be derived from `new-script.js` via obfuscation/minification. `scriptjm.js` is an older obfuscated version that is no longer referenced.
+The `index.html` loads `assets/css/style.css` and **`assets/js/main.min.js`** (the obfuscated production script). However, **editable source changes should be made to `assets/js/main.js`** (the readable, unobfuscated version). `assets/js/main.min.js` appears to be derived from `assets/js/main.js` via obfuscation/minification. `assets/js/legacy/scriptjm.js` is an older obfuscated version that is no longer referenced.
 
-After modifying `new-script.js`, you will need to regenerate `new-scriptjm.js` with the obfuscation tool used by the project (not defined in-repo) or update `index.html` to point to `new-script.js` for testing.
+After modifying `assets/js/main.js`, you will need to regenerate `assets/js/main.min.js` with the obfuscation tool used by the project (not defined in-repo) or update `index.html` to point to `assets/js/main.js` for testing.
 
 ### Waterfall Background (`WaterfallBackground` class)
 
-The page’s animated background is managed by the `WaterfallBackground` class in `new-script.js`:
+The page’s animated background is managed by the `WaterfallBackground` class in `assets/js/main.js`:
 
 - **Dual-wrapper infinite scroll**: Each column contains two identical `.column-wrapper` divs. As one wrapper scrolls completely out of view, its twin takes over, creating a seamless loop driven by `requestAnimationFrame`.
 - **State management**: `scrollPositions` (a `Map`) tracks each column’s current `position` and `height`. `baseColumnHeight` stores the first column’s computed height to synchronize offsets.
@@ -51,7 +51,7 @@ The page’s animated background is managed by the `WaterfallBackground` class i
 
 ### CSS Custom Properties Bridge
 
-`new-style.css` defines a `:root` block of CSS custom properties (e.g., `--image-opacity`, `--column-count`, `--bg-rotate-degree`). The control-panel event listeners in `WaterfallBackground.setupControls()` update these properties on `document.documentElement.style` in real time, allowing the JavaScript to drive visual changes without inline styles on individual elements.
+`assets/css/style.css` defines a `:root` block of CSS custom properties (e.g., `--image-opacity`, `--column-count`, `--bg-rotate-degree`). The control-panel event listeners in `WaterfallBackground.setupControls()` update these properties on `document.documentElement.style` in real time, allowing the JavaScript to drive visual changes without inline styles on individual elements.
 
 ### Control Panel
 
