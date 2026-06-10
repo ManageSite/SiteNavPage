@@ -243,17 +243,6 @@ document.addEventListener("DOMContentLoaded", () => {
     
     // 初始显示列数
     document.getElementById('column-count-value').textContent = waterfall.columnCount;
-    // 添加卡片悬停效果增强
-    // const cards = document.querySelectorAll('.card');
-    // cards.forEach(card => {
-    //     card.addEventListener('mouseenter', () => {
-    //         card.style.transform = 'translateY(-10px) scale(1.03)';
-    //     });
-        
-    //     card.addEventListener('mouseleave', () => {
-    //         card.style.transform = 'translateY(0) scale(1)';
-    //     });
-    // });
 });
 
 
