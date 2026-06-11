@@ -11,10 +11,6 @@
 
 </head>
 <body>
-    <!-- 装饰光效 -->
-    <div class="mystic-orb orb-1"></div>
-    <div class="mystic-orb orb-2"></div>
-
     <!-- 背景瀑布流容器 -->
     <div class="background" id="waterfall-bg"></div>
 
@@ -31,6 +27,7 @@
         <!-- 欢迎语与说明 -->
         <div class="greeting">
             <h1>Mythlogos World</h1>
+            <p class="subtitle">A curated collection of symbols, notes, and visual explorations.</p>
         </div>
         
         <!-- 功能卡片区块 -->
@@ -87,25 +84,25 @@
             <div class="control-group">
                 <div class="control-label">
                     <span>背景亮度</span>
-                    <span id="opacity-value">0.10</span>
+                    <span id="opacity-value">0.40</span>
                 </div>
-                <input type="range" id="image-opacity" min="0" max="100" value="10">
+                <input type="range" id="image-opacity" min="0" max="100" value="40">
             </div>
             <!-- 背景模糊度控制 -->
             <div class="control-group">
                 <div class="control-label">
                     <span>模糊度</span>
-                    <span id="bg-blur-value">2px</span>
+                    <span id="bg-blur-value">1px</span>
                 </div>
-                <input type="range" id="bg-blur" min="0" max="5" value="2">
+                <input type="range" id="bg-blur" min="0" max="5" value="1">
             </div>
             <!-- 列数控制 -->
             <div class="control-group">
                 <div class="control-label">
                     <span>图片列数</span>
-                    <span id="column-count-value">4</span>
+                    <span id="column-count-value">5</span>
                 </div>
-                <input type="range" id="column-count" min="2" max="8" value="4">
+                <input type="range" id="column-count" min="2" max="8" value="5">
             </div>
             <!-- 图片间距控制 -->
             <div class="control-group">
@@ -143,11 +140,11 @@
 
         </div>
     </div>
-    <footer style="margin-top: 3rem; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.85rem; z-index: 1; position: relative;">
+    <footer class="site-footer">
         <p>
-            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.4); text-decoration: none;">浙ICP备2026035600号</a>
-            &nbsp;|&nbsp;
-            <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010602014596" target="_blank" rel="noopener noreferrer" style="color: rgba(255,255,255,0.4); text-decoration: none;">浙公网安备33010602014596号</a>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026035600号</a>
+            <span class="divider">|</span>
+            <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010602014596" target="_blank" rel="noopener noreferrer">浙公网安备33010602014596号</a>
         </p>
     </footer>
     <script src="assets/js/main.min.js"></script>
