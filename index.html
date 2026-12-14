@@ -2,24 +2,24 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=0.8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="assets/images/favicon.png">
     <title>Mythlogos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <link rel="stylesheet" href="assets/css/style.css">
 
 </head>
 <body>
     <!-- 背景瀑布流容器 -->
-    <div class="background" id="waterfall-bg"></div>
+    <div class="background" id="waterfall-bg" aria-hidden="true"></div>
 
     <!-- 页面主内容容器 -->
     <div class="container">
         <header>
-             <a href="#" class="logo">
-                 <!-- <div class="wave-icon">🌊</div> -->
-                <i class="fas fa-dragon"></i>
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19c0-4 3-7 7-8L9 6l5 2 3-4 1 4 3 2v3h-6l-2 3c-1 2-3 3-6 3H4Zm0 0-2 2m10-2 3 2m2-10h.01"/>
+                </svg>
                 <span>MYSTERIOUS LOGOS</span>
             </a>
         </header>
@@ -34,7 +34,10 @@
         <div class="cards">
             <a href="https://blog.mythlogos.top" class="card">
                 <div class="card-icon">
-                    <i class="fas fa-blog"></i>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 3H5v18h14v-7M8 10h3m-3 5h3m2-2 1-4 5-5 3 3-5 5-4 1Z"/>
+                    </svg>
                 </div>
                 <div class="card-main">
                     <h3>Symbolism Blog</h3>
@@ -47,7 +50,10 @@
 
             <a href="https://note.mythlogos.top" class="card">
                 <div class="card-icon">
-                    <i class="fas fa-book-open"></i>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 6C9 4 6 3 3 4v14c3-1 6 0 9 2 3-2 6-3 9-2V4c-3-1-6 0-9 2Zm0 0v14"/>
+                    </svg>
                 </div>
                 <div class="card-main">
                     <h3>Learning Archive</h3>
@@ -60,7 +66,11 @@
             
             <a href="https://img.mythlogos.top" class="card">
                 <div class="card-icon">
-                    <i class="fas fa-palette"></i>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a9 9 0 1 0 0 18c2 0 3-1 2-3s0-3 2-3h2a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z"/>
+                        <circle cx="7" cy="11" r=".7"/><circle cx="10" cy="7" r=".7"/><circle cx="15" cy="7" r=".7"/><circle cx="18" cy="10" r=".7"/>
+                    </svg>
                 </div>
                 <div class="card-main">
                     <h3>Image Explorer</h3>
@@ -73,17 +83,18 @@
         </div>
     </div>
     <!-- 控制面板 -->
-    <!-- <div class="controls"> -->
-    <div class="controls minimized" id="controls">
+    <div class="controls minimized" id="controls" lang="zh-CN">
         <div class="control-header">
             <div class="control-title">瀑布流控制面板</div>
-            <button class="toggle-btn" id="toggle-btn">−</button>
+            <button type="button" class="toggle-btn" id="toggle-btn"
+                aria-label="瀑布流控制面板" aria-controls="control-content" aria-expanded="false">+</button>
         </div>
-        <div class="control-content">
+        <div class="control-content" id="control-content" hidden>
+            <button type="button" class="motion-btn" id="toggle-motion">暂停背景动画</button>
             <!-- 背景亮度控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>背景亮度</span>
+                    <label for="image-opacity">背景亮度</label>
                     <span id="opacity-value">0.40</span>
                 </div>
                 <input type="range" id="image-opacity" min="0" max="100" value="40">
@@ -91,7 +102,7 @@
             <!-- 背景模糊度控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>模糊度</span>
+                    <label for="bg-blur">模糊度</label>
                     <span id="bg-blur-value">1px</span>
                 </div>
                 <input type="range" id="bg-blur" min="0" max="5" value="1">
@@ -99,7 +110,7 @@
             <!-- 列数控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>图片列数</span>
+                    <label for="column-count">图片列数</label>
                     <span id="column-count-value">5</span>
                 </div>
                 <input type="range" id="column-count" min="2" max="8" value="5">
@@ -107,7 +118,7 @@
             <!-- 图片间距控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>图片间距</span>
+                    <label for="image-gap">图片间距</label>
                     <span id="gap-value">0.5rem</span>
                 </div>
                 <input type="range" id="image-gap" min="0" max="30" value="5">
@@ -115,7 +126,7 @@
             <!-- 列间距控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>列间距</span>
+                    <label for="column-gap">列间距</label>
                     <span id="column-gap-value">1rem</span>
                 </div>
                 <input type="range" id="column-gap" min="0" max="30" value="10">
@@ -123,7 +134,7 @@
             <!-- 背景旋转角度控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>旋转角度</span>
+                    <label for="bg-rotate">旋转角度</label>
                     <span id="bg-rotate-degree">-15deg</span>
                 </div>
                 <input type="range" id="bg-rotate" min="-45" max="45" value="-15">
@@ -132,7 +143,7 @@
             <!-- 背景滑动速度控制 -->
             <div class="control-group">
                 <div class="control-label">
-                    <span>滚动速度</span>
+                    <label for="bg-scroll">滚动速度</label>
                     <span id="bg-scroll-speed">0.05</span>
                 </div>
                 <input type="range" id="bg-scroll" min="-30" max="30" value="5">
@@ -147,6 +158,6 @@
             <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=33010602014596" target="_blank" rel="noopener noreferrer">浙公网安备33010602014596号</a>
         </p>
     </footer>
-    <script src="assets/js/main.min.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>

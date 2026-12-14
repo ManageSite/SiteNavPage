@@ -36,18 +36,15 @@ The site auto-deploys to Vercel from the `main` branch on GitHub (`origin` remot
 
 ### File Relationships
 
-The `index.html` loads `assets/css/style.css` and **`assets/js/main.min.js`** (the obfuscated production script). However, **editable source changes should be made to `assets/js/main.js`** (the readable, unobfuscated version). `assets/js/main.min.js` appears to be derived from `assets/js/main.js` via obfuscation/minification. `assets/js/legacy/scriptjm.js` is an older obfuscated version that is no longer referenced.
-
-After modifying `assets/js/main.js`, you will need to regenerate `assets/js/main.min.js` with the obfuscation tool used by the project (not defined in-repo) or update `index.html` to point to `assets/js/main.js` for testing.
+`index.html` loads `assets/css/style.css` and `assets/js/main.js` directly. Changes to either file are available when the page is reloaded.
 
 ### Waterfall Background (`WaterfallBackground` class)
 
 The page’s animated background is managed by the `WaterfallBackground` class in `assets/js/main.js`:
 
-- **Dual-wrapper infinite scroll**: Each column contains two identical `.column-wrapper` divs. As one wrapper scrolls completely out of view, its twin takes over, creating a seamless loop driven by `requestAnimationFrame`.
-- **State management**: `scrollPositions` (a `Map`) tracks each column’s current `position` and `height`. `baseColumnHeight` stores the first column’s computed height to synchronize offsets.
-- **Bidirectional scrolling**: The `startAutoScroll(speed)` method supports both positive and negative scroll speeds. Speed is applied per-frame via `translateY` transforms.
-- **Dynamic re-initialization**: Changing the column count via the control panel triggers `init()`, which destroys and rebuilds all columns with freshly shuffled images.
+- **Initial render and images**: The navigation renders before the background is initialized. Each column contains two copies of a sequence sized to its viewport height plus a buffer. The image slots have explicit sizes and request low-priority Unsplash thumbnails in width buckets.
+- **Responsive layout**: `ResizeObserver` updates column geometry after a resize or column gap change. Image gap changes update the sequence height directly. The column count slider updates its readout during input and rebuilds columns when the value is committed.
+- **Bidirectional scrolling**: Each column moves a single track and wraps at the height of one sequence. Distance is based on elapsed time. The loop stops when paused, when the speed is zero, or while the page is hidden. The initial pause state follows the system's reduced-motion preference.
 
 ### CSS Custom Properties Bridge
 
@@ -55,4 +52,4 @@ The page’s animated background is managed by the `WaterfallBackground` class i
 
 ### Control Panel
 
-The floating control panel (bottom-right) is a fixed-position overlay with collapsible UI. Its minimize/expand state is toggled via the `.minimized` class and a `+`/`-` button. All slider values are displayed in sibling `<span>` elements updated during `input` events.
+The floating control panel uses a disclosure button with `aria-expanded` and a content area hidden while collapsed. Each slider has a label and a readout updated during `input` events. The play/pause button controls the background animation independently of the speed slider.
